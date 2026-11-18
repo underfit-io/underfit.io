@@ -23,7 +23,7 @@
     --grid-line: rgba(255, 255, 255, 0.02);
     --glow-a: rgba(99, 91, 255, 0.13);
     --glow-b: rgba(162, 89, 255, 0.05);
-    --accent: #635bff;
+    --accent: #2563eb;
   }
 
   html[data-theme='light'] {
@@ -74,7 +74,7 @@
     z-index: 0;
   }
 
-  /* Ambient radial glows, from the Gateway login page */
+  /* Ambient radial glows, from the Pylos login page */
   body::after {
     content: "";
     position: fixed;

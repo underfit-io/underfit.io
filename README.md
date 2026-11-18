@@ -59,8 +59,7 @@ underfit.io/
 │   ├── layout.tsx                   # Root layout (nav, footer, fonts)
 │   ├── globals.css                  # Global styles + background
 │   ├── products/
-│   │   ├── gateway/page.tsx         # Gateway product page
-│   │   └── data-fabric/page.tsx     # Data Fabric product page
+│   │   └── pylos/page.tsx           # Pylos product page
 │   ├── services/page.tsx            # Consulting services
 │   ├── contact/page.tsx             # Contact form → info@underfit.io
 │   ├── resources/page.tsx           # Resources hub (coming soon)
@@ -139,8 +138,7 @@ Controlled by `content/nav.ts`. Current structure:
 ```
 Products & Services
   ├─ Products
-  │    ├─ Gateway          /products/gateway
-  │    └─ Data Fabric      /products/data-fabric
+  │    └─ Pylos            /products/pylos
   └─ Services
        └─ Consulting       /services
 

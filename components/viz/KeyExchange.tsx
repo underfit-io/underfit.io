@@ -4,7 +4,7 @@ interface KeyExchangeProps {
 
 /**
  * Animated virtual-key exchange diagram: a request carrying an opaque
- * `sk-gw-*` key travels from the client to the Gateway, is swapped for the
+ * `sk-gw-*` key travels from the client to the Pylos, is swapped for the
  * real provider credential inside the key vault, and continues to the
  * provider. A response pulse returns right-to-left.
  *
@@ -72,13 +72,13 @@ export default function KeyExchange({ className = '' }: KeyExchangeProps) {
             <span className="kxchg-pulse-a absolute top-1/2 left-full -translate-x-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-success opacity-0" />
           </div>
 
-          {/* Station: Gateway */}
+          {/* Station: Pylos */}
           <div className="relative min-w-0 md:basis-0 md:grow-[1.6] rounded-card-md border border-accent/40 bg-surface-2 px-4 py-3.5">
             <span
               className="kxchg-ring pointer-events-none absolute -inset-px rounded-card-md border border-accent/60 shadow-accent-glow opacity-0"
               aria-hidden="true"
             />
-            <div className="text-eyebrow font-mono text-accent-light">Gateway</div>
+            <div className="text-eyebrow font-mono text-accent-light">Pylos</div>
             <div className="mt-1.5 font-mono text-[0.75rem] text-muted truncate">key vault &middot; rotation</div>
           </div>
 

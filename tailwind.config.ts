@@ -49,11 +49,11 @@ export default {
       },
       boxShadow: {
         card: 'var(--shadow-card)',
-        'accent-glow': '0 0 24px rgba(99,91,255,0.2)',
-        'accent-dot': '0 0 18px rgba(99,91,255,0.7)',
+        'accent-glow': '0 0 24px rgba(37,99,235,0.22)',
+        'accent-dot': '0 0 18px rgba(37,99,235,0.7)',
       },
       backgroundImage: {
-        'cta-gradient': 'linear-gradient(135deg, #635BFF 0%, #A259FF 100%)',
+        'cta-gradient': 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)',
       },
       animation: {
         'fade-up': 'fadeUp 260ms ease both',

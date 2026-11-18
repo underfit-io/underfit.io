@@ -45,7 +45,7 @@ export default function ProviderMarquee({ className = '' }: ProviderMarqueeProps
       style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE }}
     >
       <p className="sr-only">
-        Gateway routes to OpenAI, Anthropic, Gemini, Groq, Together AI, AWS
+        Pylos routes to OpenAI, Anthropic, Gemini, Groq, Together AI, AWS
         Bedrock, Ollama, and MCP tools.
       </p>
       <div

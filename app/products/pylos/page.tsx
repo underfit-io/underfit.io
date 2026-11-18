@@ -5,6 +5,7 @@ import CountUp from '@/components/motion/CountUp'
 import Pill from '@/components/ui/Pill'
 import BrowserFrame from '@/components/viz/BrowserFrame'
 import FlowDiagram from '@/components/viz/FlowDiagram'
+import DeploymentOptions from '@/components/viz/DeploymentOptions'
 import KeyExchange from '@/components/viz/KeyExchange'
 import PolicyGate from '@/components/viz/PolicyGate'
 import RedactionDemo from '@/components/viz/RedactionDemo'
@@ -12,10 +13,10 @@ import AuditTicker from '@/components/viz/AuditTicker'
 import TokenChart from '@/components/viz/TokenChart'
 
 export const metadata: Metadata = {
-  title: 'Gateway: AI Control Plane for LLM Apps & AI Agents',
+  title: 'Pylos: AI Control Plane for LLM Apps & AI Agents',
   description:
-    'Gateway decides what every AI request may do before it reaches a model: policy enforcement, PII guardrails, opaque virtual keys, provider routing, and a full audit trail from one OpenAI-compatible endpoint.',
-  alternates: { canonical: '/products/gateway' },
+    'Pylos decides what every AI request may do before it reaches a model: policy enforcement, PII guardrails, opaque virtual keys, provider routing, and a full audit trail from one OpenAI-compatible endpoint.',
+  alternates: { canonical: '/products/pylos' },
 }
 
 const stats = [
@@ -54,7 +55,7 @@ const whyControlPlane = [
   {
     title: 'Multiple providers',
     description:
-      'OpenAI, Anthropic, local models, custom APIs. Gateway routes to any provider while keeping keys opaque and policies uniform.',
+      'OpenAI, Anthropic, local models, custom APIs. Pylos routes to any provider while keeping keys opaque and policies uniform.',
   },
   {
     title: 'Central security & observability',
@@ -84,16 +85,16 @@ const useCases = [
 
 const alphaProgram = [
   {
-    title: 'Direct influence',
-    description: 'Your feedback shapes the roadmap. Early testers get direct input on features and prioritization.',
+    title: 'Source-available',
+    description: 'Read every line and self-host under the Elastic License 2.0. No black box in front of your most sensitive traffic.',
   },
   {
-    title: 'Hands-on support',
-    description: 'Our team works closely with you to integrate Gateway and optimize for your use case.',
+    title: 'Free to start',
+    description: 'The community edition governs up to 25 workloads. Console users, end users and MCP servers are uncounted.',
   },
   {
-    title: 'Founder-level pricing',
-    description: 'Early tester pricing is locked in for the first year of production launch.',
+    title: 'Enterprise when you grow',
+    description: 'More governed workloads, SSO, multi-region and support. Talk to underfit when you’re ready.',
   },
 ]
 
@@ -127,7 +128,7 @@ function CapabilityBand({ cap, flip }: { cap: Capability; flip: boolean }) {
   )
 }
 
-export default function GatewayPage() {
+export default function PylosPage() {
   const capabilities: Capability[] = [
     {
       index: '01 / policy',
@@ -158,7 +159,7 @@ export default function GatewayPage() {
       title: 'Opaque virtual keys',
       description: (
         <>
-          Every caller is someone Gateway knows. Clients authenticate with {mono('sk-gw-*')}{' '}
+          Every caller is someone Pylos knows. Clients authenticate with {mono('sk-gw-*')}{' '}
           virtual keys while real provider credentials stay server-side, vaulted and rotated. They
           never ship in a client, a repo, or a prompt. Each key carries its own model scope, token
           budget, and rate limits.
@@ -212,12 +213,12 @@ export default function GatewayPage() {
       {/* ── Hero ─────────────────────────────────────── */}
       <section className="max-w-container mx-auto px-6 pt-16 pb-10">
         <div className="max-w-[720px]">
-          <Pill variant="accent">Alpha · Early testers</Pill>
+          <Pill variant="accent">Source-available · ELv2</Pill>
           <h1 className="text-display font-display text-bright mt-6 mb-6" style={{ maxWidth: '15ch' }}>
             Control every AI action. Before it happens.
           </h1>
           <p className="text-[1.08rem] text-muted leading-[1.65] max-w-[58ch] mb-8">
-            Gateway is the control plane in front of every AI provider you use. It decides what
+            Pylos is the control plane in front of every AI provider you use. It decides what
             each request may do before it happens: which policy applies, what gets masked, who is
             really calling, where it routes, and what gets logged. One endpoint; every action
             governed.
@@ -227,7 +228,7 @@ export default function GatewayPage() {
               href="/contact"
               className="px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold bg-cta-gradient text-accent-on hover:shadow-accent-glow transition-shadow"
             >
-              Request Gateway access (alpha)
+              Get started — it’s self-hosted
             </Link>
             <Link
               href="/contact"
@@ -241,8 +242,8 @@ export default function GatewayPage() {
           <div className="mt-10">
             <BrowserFrame
               src="/product/dashboard.png"
-              alt="Gateway dashboard, virtual keys, request volume, tokens by provider, and guardrails at a glance"
-              url="gateway.underfit.io/dashboard"
+              alt="Pylos dashboard, virtual keys, request volume, tokens by provider, and guardrails at a glance"
+              url="localhost:3000/dashboard"
             />
           </div>
         </Reveal>
@@ -298,12 +299,12 @@ export default function GatewayPage() {
         </div>
       </section>
 
-      {/* ── How Gateway works ────────────────────────── */}
+      {/* ── How Pylos works ────────────────────────── */}
       <section className="py-20 border-t border-line/[0.06]" style={{ background: 'var(--c-band)' }}>
         <div className="max-w-container mx-auto px-6">
           <Reveal>
             <div className="mb-4">
-              <p className="text-eyebrow font-mono text-muted-2 mb-3">How Gateway works</p>
+              <p className="text-eyebrow font-mono text-muted-2 mb-3">How Pylos works</p>
               <h2 className="text-section font-display text-bright" style={{ maxWidth: '20ch' }}>
                 Six controls. One endpoint.
               </h2>
@@ -319,12 +320,32 @@ export default function GatewayPage() {
               <p className="text-eyebrow font-mono text-muted-2 mb-4">Straight from the product</p>
               <BrowserFrame
                 src="/product/policies.png"
-                alt="Gateway access policies, allow and deny rules across LLM, MCP, and agent capabilities, with a policy simulator"
-                url="gateway.underfit.io/policies"
+                alt="Pylos access policies, allow and deny rules across LLM, MCP, and agent capabilities, with a policy simulator"
+                url="localhost:3000/policies"
               />
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* ── Deployment ───────────────────────────────── */}
+      <section className="max-w-container mx-auto px-6 py-20">
+        <Reveal>
+          <div className="mb-10">
+            <p className="text-eyebrow font-mono text-muted-2 mb-3">Deployment</p>
+            <h2 className="text-section font-display text-bright" style={{ maxWidth: '22ch' }}>
+              Self-hosted. It never leaves your network.
+            </h2>
+            <p className="text-[0.95rem] text-muted leading-relaxed mt-4" style={{ maxWidth: '58ch' }}>
+              Pylos is source-available and runs inside your perimeter. Provider keys stay encrypted
+              in Pylos, apps route through one governed egress, and the whole stack comes up with a
+              single command. Pick how it fits your environment.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal>
+          <DeploymentOptions />
+        </Reveal>
       </section>
 
       {/* ── Use cases ────────────────────────────────── */}
@@ -332,7 +353,7 @@ export default function GatewayPage() {
         <Reveal>
           <div className="mb-10">
             <p className="text-eyebrow font-mono text-muted-2 mb-3">Use cases</p>
-            <h2 className="text-section font-display text-bright">Where Gateway fits.</h2>
+            <h2 className="text-section font-display text-bright">Where Pylos fits.</h2>
           </div>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -352,12 +373,12 @@ export default function GatewayPage() {
         <div className="max-w-container mx-auto px-6">
           <Reveal>
             <div className="mb-10">
-              <p className="text-eyebrow font-mono text-muted-2 mb-3">Alpha program</p>
+              <p className="text-eyebrow font-mono text-muted-2 mb-3">Get started</p>
               <h2 className="text-section font-display text-bright mb-4" style={{ maxWidth: '24ch' }}>
-                Early testers shape what Gateway becomes.
+                Run it yourself, today.
               </h2>
               <p className="text-[0.98rem] text-muted leading-relaxed max-w-[58ch]">
-                Gateway is in alpha. We’re looking for teams who want to shape the future of AI
+                Pylos is source-available and self-hosted. Clone it, run `./pylos up`, and govern your
                 security infrastructure.
               </p>
             </div>
@@ -382,14 +403,14 @@ export default function GatewayPage() {
             Ready for a control plane your AI agents can trust?
           </h2>
           <p className="text-[1rem] text-muted leading-relaxed max-w-[48ch] mx-auto mb-8">
-            Request access to the Gateway alpha and start securing your AI infrastructure.
+            Clone Pylos, run it in your own network, and start governing your AI infrastructure.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               href="/contact"
               className="px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold bg-cta-gradient text-accent-on hover:shadow-accent-glow transition-shadow"
             >
-              Request Gateway access
+              Request Pylos access
             </Link>
             <Link
               href="/services"

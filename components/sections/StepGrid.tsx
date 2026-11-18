@@ -28,7 +28,7 @@ export default function StepGrid({ steps, variant = 'default' }: StepGridProps) 
           <div className="flex items-center gap-3 mb-4">
             <span
               className="w-8 h-8 rounded-full flex-none flex items-center justify-center text-[0.8rem] font-bold text-accent-on"
-              style={{ background: 'linear-gradient(135deg, #635BFF 0%, #A259FF 100%)' }}
+              style={{ background: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)' }}
             >
               {String(step.number).padStart(2, '0')}
             </span>

@@ -35,8 +35,8 @@ const BAR_W = 30
 const R = 4 // rounded top radius
 
 // Design tokens (see DESIGN-CONTRACT)
-const ACCENT = '#635BFF'
-const ACCENT_STRONG = '#7A73FF'
+const ACCENT = '#2563EB'
+const ACCENT_STRONG = '#3B82F6'
 const MUTED = '#9090b0'
 const MUTED_2 = 'var(--c-muted-2)'
 

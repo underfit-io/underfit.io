@@ -12,8 +12,7 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  { label: 'Gateway', href: '/products/gateway' },
-  { label: 'Data Fabric', href: '/products/data-fabric' },
+  { label: 'Pylos', href: '/products/pylos' },
   { label: 'Services', href: '/services' },
   { label: 'Resources', href: '/resources' },
 ]

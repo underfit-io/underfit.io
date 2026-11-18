@@ -12,7 +12,7 @@ interface BrowserFrameProps {
  * The visible image follows the site theme via the .theme-dark-only /
  * .theme-light-only utilities in globals.css.
  */
-export default function BrowserFrame({ src, alt, url = 'gateway.underfit.io', className = '' }: BrowserFrameProps) {
+export default function BrowserFrame({ src, alt, url = 'localhost:3000', className = '' }: BrowserFrameProps) {
   const lightSrc = src.replace('/product/', '/product/light/')
   return (
     <figure

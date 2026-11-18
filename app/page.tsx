@@ -3,7 +3,6 @@ import Link from 'next/link'
 import Reveal from '@/components/motion/Reveal'
 import CountUp from '@/components/motion/CountUp'
 import FlowDiagram from '@/components/viz/FlowDiagram'
-import FabricLayer from '@/components/viz/FabricLayer'
 import ProviderMarquee from '@/components/viz/ProviderMarquee'
 import BrowserFrame from '@/components/viz/BrowserFrame'
 import Pill from '@/components/ui/Pill'
@@ -11,7 +10,7 @@ import Pill from '@/components/ui/Pill'
 export const metadata: Metadata = {
   title: { absolute: 'Underfit | Control Every AI Action. Before It Happens.' },
   description:
-    'Gateway is the AI control plane that authenticates every caller, enforces policy, and masks sensitive data before a request ever reaches a model. Plus Data Fabric, the AI-ready data layer, and hands-on AI security services.',
+    'Pylos is the AI control plane that decides what every AI request may do before it reaches a model or a tool: who is calling, whether policy allows it, and what gets masked — for every model, every MCP server, self-hosted. Plus hands-on AI security services.',
   alternates: { canonical: '/' },
 }
 
@@ -87,7 +86,7 @@ export default function HomePage() {
               Control every AI action. Before it happens.
             </h1>
             <p className="text-[1.08rem] text-muted leading-[1.65] max-w-[54ch] mb-7">
-              Gateway is the control plane that authenticates every caller, checks every policy,
+              Pylos is the control plane that authenticates every caller, checks every policy,
               and masks every leak before a request ever reaches a model. One endpoint in front of
               every AI provider your business uses.
             </p>
@@ -111,13 +110,13 @@ export default function HomePage() {
                 href="/contact"
                 className="px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold bg-cta-gradient text-accent-on hover:shadow-accent-glow transition-shadow"
               >
-                Request Gateway access
+                Get started with Pylos
               </Link>
               <Link
-                href="/products/gateway"
+                href="/products/pylos"
                 className="px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold border border-line/[0.12] text-muted hover:text-ink hover:bg-line/[0.04] transition-colors"
               >
-                See how Gateway works
+                See how Pylos works
               </Link>
             </div>
           </div>
@@ -182,65 +181,39 @@ export default function HomePage() {
           <SectionHeader
             index="02"
             kicker="Products"
-            title="Infrastructure for AI security and data governance."
+            title="One control plane for every AI action."
           />
         </Reveal>
 
-        {/* Gateway */}
+        {/* Pylos */}
         <Reveal>
-          <div className="rounded-card bg-card p-7 md:p-10 mb-6 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-10 items-center">
+          <div className="rounded-card bg-card p-7 md:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-10 items-center">
             <div>
-              <Pill variant="accent">Alpha · Early testers</Pill>
-              <h3 className="text-[1.5rem] font-display font-bold text-bright mt-5 mb-3 tracking-[-0.02em]">Gateway</h3>
+              <Pill variant="accent">Source-available · Elastic License 2.0</Pill>
+              <h3 className="text-[1.5rem] font-display font-bold text-bright mt-5 mb-3 tracking-[-0.02em]">Pylos</h3>
               <p className="text-[0.94rem] text-muted leading-relaxed mb-5">
-                Gateway decides what every AI request may do before it reaches a model: which
-                policy applies, what gets masked, who is really calling, where it routes, and what
-                gets logged. One endpoint in front of every provider; every action governed.
+                One OpenAI-compatible endpoint in front of every provider and every MCP server.
+                Pylos decides what each request may do before it runs — who is calling, whether
+                policy allows it, what the guardrails mask — then records it. A tool call is
+                checked <span className="text-ink">before it executes</span>, not after.
               </p>
               <ul className="flex flex-col gap-2 mb-6">
-                {['Policy engine, deny by default', 'Guardrails & PII masking', 'Opaque virtual keys', 'Multi-provider routing', 'Full audit trail', 'Budgets & rate limits'].map((b) => (
+                {['Virtual keys — provider keys never leave Pylos', 'Access policies, deny by default', 'Layered guardrails & PII masking, in and out', 'Pre-execution MCP tool governance', '22 providers + self-hosted Ollama, vLLM, llama.cpp', 'Budgets, rate limits and a full request log'].map((b) => (
                   <li key={b} className="flex gap-2.5 text-[0.86rem] text-muted">
                     <span className="text-accent-light font-bold flex-none" aria-hidden="true">▸</span>
                     {b}
                   </li>
                 ))}
               </ul>
-              <Link href="/products/gateway" className="accent-link text-[0.9rem] font-semibold text-accent-light">
-                Learn more about Gateway →
+              <Link href="/products/pylos" className="accent-link text-[0.9rem] font-semibold text-accent-light">
+                Learn more about Pylos →
               </Link>
             </div>
             <BrowserFrame
               src="/product/dashboard.png"
-              alt="Gateway dashboard, virtual keys, request volume, token usage, and guardrails at a glance"
-              url="gateway.underfit.io/dashboard"
+              alt="Pylos console: virtual keys, request volume, token usage and guardrails at a glance"
+              url="localhost:3000/dashboard"
             />
-          </div>
-        </Reveal>
-
-        {/* Data Fabric */}
-        <Reveal>
-          <div className="rounded-card bg-card p-7 md:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-10 items-center">
-            <div>
-              <Pill variant="default">Coming soon · Alpha waitlist</Pill>
-              <h3 className="text-[1.5rem] font-display font-bold text-bright mt-5 mb-3 tracking-[-0.02em]">Data Fabric</h3>
-              <p className="text-[0.94rem] text-muted leading-relaxed mb-5">
-                One intelligence layer for every data source. Data Fabric unifies tickets, CRM,
-                inventory, ERP, and internal systems into a single AI-ready layer, actionable
-                insight for every level of your organization, from managers to executives.
-              </p>
-              <ul className="flex flex-col gap-2 mb-6">
-                {['Multi-source connectors', 'Canonical data models', 'AI-ready views & APIs', 'Reduced hallucinations', 'Lineage & governance'].map((b) => (
-                  <li key={b} className="flex gap-2.5 text-[0.86rem] text-muted">
-                    <span className="text-accent-light font-bold flex-none" aria-hidden="true">▸</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/products/data-fabric" className="accent-link text-[0.9rem] font-semibold text-accent-light">
-                Learn more about Data Fabric →
-              </Link>
-            </div>
-            <FabricLayer />
           </div>
         </Reveal>
       </section>

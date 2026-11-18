@@ -159,7 +159,7 @@ export default function RedactionDemo({ className = '' }: RedactionDemoProps) {
             style={{
               left: p === 2 ? 'calc(100% + 2px)' : '-2px',
               opacity: p === 2 ? 1 : 0,
-              boxShadow: '0 0 12px rgba(99,91,255,0.8)',
+              boxShadow: '0 0 12px rgba(37,99,235,0.8)',
               transition:
                 p === 2
                   ? `left ${PHASE_MS[2] - 40}ms ${EASE}, opacity 150ms ease`

@@ -4,9 +4,8 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 const announcements = [
-  { text: 'Gateway is now in alpha', cta: 'Become an early tester', href: '/products/gateway' },
-  { text: 'Data Fabric is approaching alpha. Help shape what we build', cta: 'Join the waitlist', href: '/contact' },
-  { text: 'AI-assisted cyberattacks up 72% since 2024', cta: 'See how we help', href: '/products/gateway' },
+  { text: 'Pylos is source-available. Govern every AI action, self-hosted', cta: 'Read the docs', href: '/products/pylos' },
+  { text: 'AI-assisted cyberattacks up 72% since 2024', cta: 'See how we help', href: '/products/pylos' },
 ]
 
 export default function AnnouncementBanner() {
@@ -30,8 +29,8 @@ export default function AnnouncementBanner() {
     <div
       className="w-full py-2 px-4 text-center"
       style={{
-        background: 'linear-gradient(90deg, rgba(99,91,255,0.10) 0%, rgba(162,89,255,0.07) 100%)',
-        borderBottom: '1px solid rgba(99,91,255,0.18)',
+        background: 'linear-gradient(90deg, rgba(37,99,235,0.10) 0%, rgba(59,130,246,0.07) 100%)',
+        borderBottom: '1px solid rgba(37,99,235,0.18)',
       }}
     >
       <div
@@ -40,7 +39,7 @@ export default function AnnouncementBanner() {
       >
         <span
           className="w-1.5 h-1.5 rounded-full flex-none"
-          style={{ background: '#635BFF', boxShadow: '0 0 6px rgba(99,91,255,0.8)' }}
+          style={{ background: '#2563EB', boxShadow: '0 0 6px rgba(37,99,235,0.8)' }}
         />
         <span className="text-muted">{a.text}</span>
         <span className="text-muted-2 select-none">·</span>

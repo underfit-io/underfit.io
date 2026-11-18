@@ -30,8 +30,8 @@ const CONFIGS: Record<FlowDiagramProps['variant'], VariantConfig> = {
   gateway: {
     leftHeading: 'CLIENTS',
     rightHeading: 'PROVIDERS',
-    left: ['SDK', 'Dashboard', 'CLI', 'Agent'],
-    right: ['OpenAI', 'Anthropic', 'Gemini', 'Groq', 'Bedrock', 'Ollama'],
+    left: ['App', 'Agent', 'Cursor', 'MCP client'],
+    right: ['OpenAI', 'Anthropic', 'Azure', 'Bedrock', 'Ollama', 'MCP servers'],
     leftX: 40,
     leftW: 96,
     rightX: 584,
@@ -39,14 +39,14 @@ const CONFIGS: Record<FlowDiagramProps['variant'], VariantConfig> = {
     leftRange: [90, 310],
     rightRange: [70, 330],
     center: {
-      title: 'Gateway',
+      title: 'Pylos',
       sublines: ['identity · policy', 'guardrails · audit'],
       w: 190,
       h: 76,
     },
     footnote: 'POST /v1/chat/completions',
     description:
-      'Request flow diagram. Client applications, SDK, dashboard, CLI, and agents, send requests to the Underfit Gateway, which applies identity, policy, guardrails, and audit controls before routing traffic to AI providers: OpenAI, Anthropic, Gemini, Groq, Bedrock, and Ollama.',
+      'Request flow diagram. Apps, agents, Cursor and MCP clients send requests to Pylos, which applies identity, policy, guardrails and audit before routing to providers and MCP servers: OpenAI, Anthropic, Azure, Bedrock, Ollama and registered MCP tools.',
   },
 }
 
@@ -122,8 +122,8 @@ export default function FlowDiagram({ variant, className = '' }: FlowDiagramProp
         <style>{KEYFRAMES}</style>
         <defs>
           <radialGradient id={glowId}>
-            <stop offset="0%" stopColor="rgba(99,91,255,0.16)" />
-            <stop offset="100%" stopColor="rgba(99,91,255,0)" />
+            <stop offset="0%" stopColor="rgba(37,99,235,0.16)" />
+            <stop offset="100%" stopColor="rgba(37,99,235,0)" />
           </radialGradient>
         </defs>
 
@@ -214,8 +214,8 @@ export default function FlowDiagram({ variant, className = '' }: FlowDiagramProp
           width={cfg.center.w}
           height={cfg.center.h}
           rx={10}
-          fill="rgba(99,91,255,0.08)"
-          stroke="rgba(99,91,255,0.55)"
+          fill="rgba(37,99,235,0.08)"
+          stroke="rgba(37,99,235,0.55)"
         />
         <text
           x={CX}
@@ -261,13 +261,13 @@ export default function FlowDiagram({ variant, className = '' }: FlowDiagramProp
             <circle
               key={d}
               r={3}
-              fill="#7A73FF"
+              fill="#3B82F6"
               opacity={0}
               style={{
                 offsetPath: `path('${d}')`,
                 offsetRotate: '0deg',
                 animation: `fd-flow ${duration}s ease-in-out ${delay}s infinite`,
-                filter: 'drop-shadow(0 0 4px rgba(99,91,255,0.9))',
+                filter: 'drop-shadow(0 0 4px rgba(37,99,235,0.9))',
               }}
             />
           )

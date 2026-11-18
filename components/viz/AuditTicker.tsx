@@ -30,7 +30,7 @@ const VERDICT_TONE: Record<Verdict, string> = {
   BUDGET: 'text-warning',
 }
 
-/** Fixed cycle of realistic Gateway audit events. */
+/** Fixed cycle of realistic Pylos audit events. */
 const LINES: AuditLine[] = [
   {
     t: '12:04:11Z',
@@ -145,7 +145,7 @@ interface AuditTickerProps {
 }
 
 /**
- * Live-looking terminal panel of Gateway audit-log lines. Appends a line every
+ * Live-looking terminal panel of Pylos audit-log lines. Appends a line every
  * ~1.7s from a fixed cycle; the oldest scrolls off smoothly (the new row grows
  * from 0 height in a bottom-anchored, clipped viewport). The interval pauses
  * while the panel is off-screen and never starts under prefers-reduced-motion,
@@ -207,7 +207,7 @@ export default function AuditTicker({ className = '' }: AuditTickerProps) {
     <div
       ref={rootRef}
       role="img"
-      aria-label="Simulated Gateway audit log streaming allow, deny, redact and budget events"
+      aria-label="Simulated Pylos audit log streaming allow, deny, redact and budget events"
       className={`overflow-hidden rounded-card-md border border-white/[0.07] bg-[#0d0d14] ${className}`}
     >
       <style>{`

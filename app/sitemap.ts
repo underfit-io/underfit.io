@@ -6,8 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://underfit.io'
   const routes: { path: string; priority: number }[] = [
     { path: '', priority: 1 },
-    { path: '/products/gateway', priority: 0.9 },
-    { path: '/products/data-fabric', priority: 0.9 },
+    { path: '/products/pylos', priority: 0.9 },
     { path: '/services', priority: 0.8 },
     { path: '/resources', priority: 0.6 },
     { path: '/contact', priority: 0.7 },

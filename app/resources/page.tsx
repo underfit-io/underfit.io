@@ -16,11 +16,11 @@ const upcoming = [
   },
   {
     title: 'Case studies',
-    description: 'How real teams deploy Gateway and Data Fabric, documented with our partners.',
+    description: 'How real teams deploy Pylos, documented with our partners.',
   },
   {
     title: 'Whitepapers',
-    description: 'Our research on AI attack surfaces, control planes, and AI-ready data.',
+    description: 'Our research on AI attack surfaces, control planes and agent governance.',
   },
 ]
 

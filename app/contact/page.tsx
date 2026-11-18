@@ -3,10 +3,10 @@ import Reveal from '@/components/motion/Reveal'
 import ContactForm from './ContactForm'
 
 export const metadata: Metadata = {
-  title: 'Contact: Gateway Alpha Access & AI Security Consulting',
+  title: 'Contact: Pylos Enterprise & AI Security Consulting',
   alternates: { canonical: '/contact' },
   description:
-    'Tell us about your project and we’ll get back to you with next steps, Gateway alpha access, Data Fabric waitlist, or consulting.',
+    'Tell us about your project and we’ll get back to you with next steps, Pylos Enterprise, or consulting.',
 }
 
 export default function ContactPage() {

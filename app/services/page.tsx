@@ -55,14 +55,14 @@ const whatWeDo = [
   {
     title: 'Implementation & enablement',
     description:
-      'Hands-on implementation of Gateway, custom security controls, runbooks, and training. We get your team from zero to secure production.',
+      'Hands-on implementation of Pylos, custom security controls, runbooks, and training. We get your team from zero to secure production.',
   },
 ]
 
 const process = [
   { title: 'Discover', desc: 'Goals, constraints, current stack, and risk profile.' },
   { title: 'Model & threat design', desc: 'Map AI use cases, risks, and attack surfaces.' },
-  { title: 'Control plane & guardrails', desc: 'Deploy Gateway and guardrails across AI interactions.' },
+  { title: 'Control plane & guardrails', desc: 'Deploy Pylos and guardrails across AI interactions.' },
   { title: 'Data fabric', desc: 'Unify data into a single AI-ready layer.' },
   { title: 'Operate & improve', desc: 'Monitoring, audits, and iteration.' },
 ]
@@ -248,10 +248,10 @@ export default function ServicesPage() {
                 Contact us
               </Link>
               <Link
-                href="/products/gateway"
+                href="/products/pylos"
                 className="px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold border border-line/[0.12] text-muted hover:text-ink hover:bg-line/[0.04] transition-colors"
               >
-                Learn about Gateway
+                Learn about Pylos
               </Link>
             </div>
           </Reveal>

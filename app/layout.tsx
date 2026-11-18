@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Underfit | AI Security, LLM Gateway & Data Fabric',
+    default: 'Underfit | Pylos — control every AI action before it happens',
     template: '%s | Underfit',
   },
   description:
-    'Underfit builds AI security infrastructure: Gateway, an AI control plane with virtual keys, policy enforcement and guardrails for LLM apps, and Data Fabric, an AI-ready data layer for business insights.',
+    'Underfit builds AI security infrastructure. Pylos is the AI control plane: virtual keys, access policies, layered guardrails and pre-execution MCP tool governance for every model and MCP server, self-hosted and source-available.',
   metadataBase: new URL('https://underfit.io'),
   keywords: [
     'AI security',
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     'LLM guardrails',
     'virtual API keys',
     'data fabric',
-    'AI-ready data',
     'AI audit trail',
     'prompt injection protection',
   ],
@@ -47,9 +46,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://underfit.io',
     siteName: 'Underfit',
-    title: 'Underfit | AI Security, LLM Gateway & Data Fabric',
+    title: 'Underfit | Pylos — the AI control plane',
     description:
-      'The control plane for enterprise AI. Virtual keys, policy enforcement, guardrails, and a full audit trail for every AI interaction, plus an AI-ready data layer.',
+      'The control plane for enterprise AI. Virtual keys, access policies, guardrails and pre-execution MCP tool governance, with a full audit trail for every AI action — for every model and MCP server, self-hosted.',
   },
   robots: {
     index: true,
@@ -80,13 +79,13 @@ const jsonLd = {
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'Underfit Gateway',
+      name: 'Underfit Pylos',
       applicationCategory: 'SecurityApplication',
       operatingSystem: 'Cloud, self-hosted',
-      url: 'https://underfit.io/products/gateway',
+      url: 'https://underfit.io/products/pylos',
       description:
         'AI control plane that sits between clients and AI providers: opaque virtual keys, policy enforcement, guardrails, provider routing, and a full audit trail from one endpoint.',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Alpha program for early testers' },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Community edition, free to self-host' },
     },
   ],
 }

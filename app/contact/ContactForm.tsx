@@ -14,8 +14,8 @@ const ROLES = [
 ]
 
 const INTERESTS = [
-  'Gateway (Alpha)',
-  'Data Fabric (Alpha / Coming soon)',
+  'Pylos (self-hosted)',
+  'Pylos Enterprise',
   'Services / Consulting',
   'Other',
 ]
@@ -24,7 +24,7 @@ const labelClass =
   'block font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted-2 mb-2'
 
 const inputClass =
-  'w-full px-4 py-3 rounded-card-sm bg-surface-2 border border-line/[0.07] text-[0.95rem] text-ink placeholder:text-muted-2 outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent focus:shadow-[0_0_0_3px_rgba(99,91,255,0.18)]'
+  'w-full px-4 py-3 rounded-card-sm bg-surface-2 border border-line/[0.07] text-[0.95rem] text-ink placeholder:text-muted-2 outline-none transition-[border-color,box-shadow] duration-200 focus:border-accent focus:shadow-[0_0_0_3px_rgba(37,99,235,0.18)]'
 
 /**
  * Form backend. The email-style Formspree endpoint forwards submissions to
