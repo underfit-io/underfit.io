@@ -1,253 +1,143 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ArrowRight, ShieldCheck, Swords, Hammer } from 'lucide-react'
 import Reveal from '@/components/motion/Reveal'
-import CountUp from '@/components/motion/CountUp'
-import FlowDiagram from '@/components/viz/FlowDiagram'
-import ProviderMarquee from '@/components/viz/ProviderMarquee'
-import BrowserFrame from '@/components/viz/BrowserFrame'
-import Pill from '@/components/ui/Pill'
+import BackgroundGrid from '@/components/layout/BackgroundGrid'
+import OperatingLoop from '@/components/underfit/OperatingLoop'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Underfit | Control Every AI Action. Before It Happens.' },
+  title: { absolute: 'underfit · AI Cybersecurity Research & Engineering' },
   description:
-    'Pylos is the AI control plane that decides what every AI request may do before it reaches a model or a tool: who is calling, whether policy allows it, and what gets masked — for every model, every MCP server, self-hosted. Plus hands-on AI security services.',
+    'underfit is an AI cybersecurity practice: strategy, adversarial audits and reviews, and security engineering built inside your environment. We deploy and tailor Pylos, our AI control plane.',
   alternates: { canonical: '/' },
 }
 
-const stats = [
+const MAILTO = 'mailto:hello@underfit.io'
+
+const practices = [
   {
-    value: 88,
-    suffix: '%',
-    decimals: 0,
-    label: 'Organizations now use AI in at least one business function, up from 50% in 2022.',
-    source: 'McKinsey State of AI, 2025',
-    sourceUrl: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai',
+    n: '01',
+    title: 'AI & Cybersecurity Strategy',
+    body: 'We help teams decide how AI is allowed to run: architecture, identity and data-residency boundaries, and governance that survives contact with production.',
+    icon: ShieldCheck,
   },
   {
-    value: 4.44,
-    prefix: '$',
-    suffix: 'M',
-    decimals: 2,
-    label: 'Global average cost of a data breach in 2025, highest ever recorded.',
-    source: 'IBM Cost of a Data Breach Report, 2025',
-    sourceUrl: 'https://www.ibm.com/reports/data-breach',
+    n: '02',
+    title: 'Adversarial Audits & Reviews',
+    body: 'White-box architecture reviews paired with active probing. We test how your systems actually fail, not whether a box is checked.',
+    icon: Swords,
   },
   {
-    value: 51.3,
-    prefix: '$',
-    suffix: 'B',
-    decimals: 1,
-    label: 'AI-specific cybersecurity market projected for 2026, nearly doubling from $25.9B in 2025.',
-    source: 'Gartner, 2025',
-    sourceUrl: 'https://www.gartner.com/en/newsroom/press-releases/2025-07-29-gartner-forecasts-worldwide-end-user-spending-on-information-security-to-total-213-billion-us-dollars-in-2025',
-  },
-  {
-    value: 2.5,
-    prefix: '$',
-    suffix: 'T',
-    decimals: 1,
-    label: 'Worldwide AI spending forecast for 2026, a 47% increase from $1.5T in 2025.',
-    source: 'Gartner, 2026',
-    sourceUrl: 'https://www.gartner.com/en/newsroom/press-releases/2026-1-15-gartner-says-worldwide-ai-spending-will-total-2-point-5-trillion-dollars-in-2026',
+    n: '03',
+    title: 'Security Engineering on Your Stack',
+    body: "When off-the-shelf controls don't fit the problem, we build the control inside your environment, respecting your architecture and data residency.",
+    icon: Hammer,
   },
 ]
 
-const services = [
-  { title: 'Secure AI Architecture', desc: 'Threat modeling, risk assessment, and security-first design for AI systems.' },
-  { title: 'Guardrailed LLM Apps', desc: 'Build LLM applications with content filtering, prompt safety, and policy enforcement.' },
-  { title: 'AI-Ready Data Pipelines', desc: 'Design and implement clean, governed data pipelines that feed AI models reliably.' },
-  { title: 'Implementation & Enablement', desc: 'End-to-end deployment, runbooks, and training to get your team running securely.' },
+const steps = [
+  ['01', 'Scope against real traffic', 'We start from your architecture, identity model, and a sample of live requests, not a questionnaire. The threat model comes out of what your systems actually do.'],
+  ['02', 'Attack it', 'White-box review paired with active probing: prompt injection through retrieved content, tool and MCP abuse, data egress, and the cloud and identity boundaries around them.'],
+  ['03', 'Build the control', 'Findings land as working mitigations in your stack: a Pylos deployment, a custom classifier, a policy change, or new code. Not a PDF of recommendations.'],
+  ['04', 'Hand it over, then re-test', 'Everything we build runs inside your perimeter and your team can operate it without us. We come back to attack what we shipped, and stay on only where you want us to.'],
 ]
-
-function SectionHeader({ index, kicker, title, sub }: { index: string; kicker: string; title: string; sub?: string }) {
-  return (
-    <div className="mb-10">
-      <p className="text-eyebrow font-mono text-muted-2 mb-3">
-        {index} / {kicker}
-      </p>
-      <h2 className="text-section font-display text-bright" style={{ maxWidth: '24ch' }}>
-        {title}
-      </h2>
-      {sub && (
-        <p className="text-[0.98rem] text-muted leading-relaxed mt-4 max-w-[62ch]">{sub}</p>
-      )}
-    </div>
-  )
-}
 
 export default function HomePage() {
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────── */}
-      <section className="max-w-container mx-auto px-6 pt-16 pb-14 lg:pt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
-          <div>
-            <h1 className="text-display font-display text-bright mb-6" style={{ maxWidth: '13ch' }}>
-              Control every AI action. Before it happens.
-            </h1>
-            <p className="text-[1.08rem] text-muted leading-[1.65] max-w-[54ch] mb-7">
-              Pylos is the control plane that authenticates every caller, checks every policy,
-              and masks every leak before a request ever reaches a model. One endpoint in front of
-              every AI provider your business uses.
-            </p>
-            <ul className="flex flex-col gap-3 mb-9">
-              {[
-                ['Deny by default', 'policies decide before the call is made.'],
-                ['Credentials stay vaulted', 'clients only ever hold opaque keys.'],
-                ['Nothing unaccounted', 'every request, verdict, and token on one audit trail.'],
-              ].map(([lead, rest]) => (
-                <li key={lead} className="flex gap-3 text-[0.95rem] text-muted">
-                  <span className="text-accent-light font-bold flex-none" aria-hidden="true">▸</span>
-                  <span>
-                    <strong className="text-ink font-semibold">{lead}: </strong>
-                    {rest}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/contact"
-                className="px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold bg-cta-gradient text-accent-on hover:shadow-accent-glow transition-shadow"
-              >
-                Get started with Pylos
-              </Link>
-              <Link
-                href="/products/pylos"
-                className="px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold border border-line/[0.12] text-muted hover:text-ink hover:bg-line/[0.04] transition-colors"
-              >
-                See how Pylos works
-              </Link>
-            </div>
-          </div>
-          <Reveal delay={120}>
-            <FlowDiagram variant="gateway" />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── Provider marquee ─────────────────────────── */}
-      <ProviderMarquee />
-
-      {/* ── Stats strip ──────────────────────────────── */}
-      <section className="border-b border-line/[0.06]" style={{ background: 'var(--c-band)' }}>
-        <div className="max-w-container mx-auto px-6 py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {stats.map((s, i) => (
-              <Reveal key={s.source + s.value} delay={i * 80}>
-                <div className="rounded-card-md p-5 h-full bg-card">
-                  <p className="text-[2rem] font-display font-bold leading-none tracking-[-0.03em] text-accent-light mb-3">
-                    <CountUp to={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
-                  </p>
-                  <p className="text-[0.82rem] text-muted leading-snug mb-3">{s.label}</p>
-                  <p className="text-[0.7rem] font-mono text-muted-2">
-                    Source:{' '}
-                    <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent-light transition-colors">
-                      {s.source}
-                    </a>
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-neutral-800 bg-grain">
+        <BackgroundGrid />
+        <div className="relative mx-auto max-w-6xl px-6 py-24 lg:py-32">
+          <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">
+            Deterministic controls for non-deterministic systems.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-400">
+            underfit is an AI cybersecurity practice. We advise teams on AI and security strategy, audit and
+            probe the systems they already run, and build the controls that come out of it directly inside
+            their environment. Pylos, our AI control plane, is one of the things we deploy there.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a href={MAILTO} className="inline-flex items-center gap-2 rounded-sm bg-white px-6 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-85">
+              Talk to us <ArrowRight size={16} />
+            </a>
+            <Link href="/pylos" className="inline-flex items-center gap-2 rounded-sm border border-neutral-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-neutral-400">
+              Explore Pylos
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ── Who we are ───────────────────────────────── */}
-      <section className="max-w-container mx-auto px-6 py-20">
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-10">
-            <p className="text-eyebrow font-mono text-muted-2">01 / Who we are</p>
-            <div>
-              <h2 className="text-section font-display text-bright mb-5">AI security for real teams.</h2>
-              <p className="text-[1.02rem] text-muted leading-[1.7] max-w-[58ch] mb-5">
-                Underfit is an AI tech, cybersecurity, and research company. We help startups and
-                enterprises build secure AI systems, from control planes and data governance to
-                hands-on implementation. Not generic tools; real methodology, practical results.
-              </p>
-              <p className="text-[1.02rem] text-muted leading-[1.7] max-w-[58ch]">
-                We’re engineers and builders from India. We grew up watching good technology stay
-                out of reach for the people who needed it most, so we’re making security and
-                innovation accessible to everyone, one step at a time.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ── Products ─────────────────────────────────── */}
-      <section id="products" className="max-w-container mx-auto px-6 py-20">
-        <Reveal>
-          <SectionHeader
-            index="02"
-            kicker="Products"
-            title="One control plane for every AI action."
-          />
-        </Reveal>
-
-        {/* Pylos */}
-        <Reveal>
-          <div className="rounded-card bg-card p-7 md:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-10 items-center">
-            <div>
-              <Pill variant="accent">Source-available · Elastic License 2.0</Pill>
-              <h3 className="text-[1.5rem] font-display font-bold text-bright mt-5 mb-3 tracking-[-0.02em]">Pylos</h3>
-              <p className="text-[0.94rem] text-muted leading-relaxed mb-5">
-                One OpenAI-compatible endpoint in front of every provider and every MCP server.
-                Pylos decides what each request may do before it runs — who is calling, whether
-                policy allows it, what the guardrails mask — then records it. A tool call is
-                checked <span className="text-ink">before it executes</span>, not after.
-              </p>
-              <ul className="flex flex-col gap-2 mb-6">
-                {['Virtual keys — provider keys never leave Pylos', 'Access policies, deny by default', 'Layered guardrails & PII masking, in and out', 'Pre-execution MCP tool governance', '22 providers + self-hosted Ollama, vLLM, llama.cpp', 'Budgets, rate limits and a full request log'].map((b) => (
-                  <li key={b} className="flex gap-2.5 text-[0.86rem] text-muted">
-                    <span className="text-accent-light font-bold flex-none" aria-hidden="true">▸</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/products/pylos" className="accent-link text-[0.9rem] font-semibold text-accent-light">
-                Learn more about Pylos →
-              </Link>
-            </div>
-            <BrowserFrame
-              src="/product/dashboard.png"
-              alt="Pylos console: virtual keys, request volume, token usage and guardrails at a glance"
-              url="localhost:3000/dashboard"
-            />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ── Services preview ─────────────────────────── */}
-      <section className="py-20 border-t border-line/[0.06]" style={{ background: 'var(--c-band)' }}>
-        <div className="max-w-container mx-auto px-6">
+      {/* What we do */}
+      <section id="what-we-do" className="scroll-mt-20 border-b border-neutral-800 py-24">
+        <div className="mx-auto max-w-6xl px-6">
           <Reveal>
-            <SectionHeader
-              index="03"
-              kicker="Services"
-              title="Got an idea? Ship it safely."
-              sub="Our services take AI solutions from concept to secure production, grounded in NIST CSF, MITRE ATLAS, Zero Trust, ISO 27001, and OWASP."
-            />
+            <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Strategy, adversarial testing, and the engineering that follows.
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400">
+              Most security consulting ends at a PDF. We do both halves: find how a system fails, then build
+              the control that closes it inside the infrastructure that has to run it.
+            </p>
           </Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {services.map((s, i) => (
-              <Reveal key={s.title} delay={i * 80}>
-                <div className="rounded-card-md bg-card p-6 h-full">
-                  <h3 className="text-[1rem] font-semibold text-ink mb-2 tracking-[-0.01em]">{s.title}</h3>
-                  <p className="text-[0.86rem] text-muted leading-relaxed">{s.desc}</p>
+        </div>
+
+        <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 divide-y divide-neutral-800 border-y border-neutral-800 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {practices.map((c, i) => (
+            <Reveal key={c.n} delay={i * 80}>
+              <div className="flex h-full flex-col gap-4 px-8 py-12">
+                <c.icon size={22} strokeWidth={1.5} className="text-neutral-400" />
+                <p className="font-mono text-xs tracking-wider text-neutral-500">{c.n} /</p>
+                <h3 className="text-lg font-semibold tracking-tight text-white md:min-h-[3.5rem]">{c.title}</h3>
+                <p className="text-sm leading-relaxed text-neutral-400">{c.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* How an engagement works */}
+      <section id="how-we-work" className="scroll-mt-20 py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <p className="mb-3 font-mono text-xs tracking-wider text-neutral-500">HOW AN ENGAGEMENT WORKS</p>
+            <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Scope it, attack it, fix it in your stack.
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400">
+              Every engagement runs the same arc, whether it starts as a strategy question, an audit, or a
+              build. Length depends on the surface area, not on a fixed package.
+            </p>
+          </Reveal>
+
+          <Reveal delay={100}>
+            {/* the four stages are spelled out in full below, so phones lose nothing
+                by dropping the loop diagram rather than scrolling it sideways */}
+            <figure className="mt-12 hidden overflow-x-auto rounded-sm border border-neutral-800 bg-black/30 p-5 md:block md:p-7">
+              <div className="min-w-[620px]">
+                <OperatingLoop />
+              </div>
+            </figure>
+          </Reveal>
+
+          <div className="mt-12 flex flex-col divide-y divide-neutral-800 border-y border-neutral-800">
+            {steps.map(([n, title, body], i) => (
+              <Reveal key={n} delay={i * 60}>
+                <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[60px_1fr] sm:gap-6">
+                  <p className="font-mono text-xs tracking-wider text-neutral-500">{n}</p>
+                  <div>
+                    <h3 className="text-base font-semibold text-white">{title}</h3>
+                    <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-neutral-400">{body}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
           </div>
-          <Reveal delay={200}>
-            <div className="mt-10">
-              <Link
-                href="/services"
-                className="inline-block px-6 py-3 rounded-card-sm text-[0.9rem] font-semibold bg-cta-gradient text-accent-on hover:shadow-accent-glow transition-shadow"
-              >
-                Explore our services
-              </Link>
-            </div>
+
+          <Reveal delay={80}>
+            <a href={MAILTO} className="mt-10 inline-flex items-center gap-2 rounded-sm bg-white px-6 py-3 text-sm font-semibold text-black transition-opacity hover:opacity-85">
+              Talk to us about an engagement <ArrowRight size={16} />
+            </a>
           </Reveal>
         </div>
       </section>

@@ -1,47 +1,28 @@
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'How Underfit collects, uses, and protects your personal information.',
-}
-
-const sections = [
-  {
-    title: 'Information we collect',
-    body: 'We collect information you provide directly to us, such as when you fill out a contact form, request access to our products, or communicate with us via email.',
-  },
-  {
-    title: 'How we use your information',
-    body: 'We use your information to respond to your inquiries, provide services, improve our products, and communicate updates about Underfit.',
-  },
-  {
-    title: 'Data security',
-    body: 'We implement appropriate security measures to protect your personal information from unauthorized access, alteration, or disclosure.',
-  },
-  {
-    title: 'Contact',
-    body: 'Questions about this policy? Reach out at info@underfit.io.',
-  },
-]
+export const metadata: Metadata = { title: 'Privacy Policy', alternates: { canonical: '/privacy' } }
 
 export default function PrivacyPage() {
   return (
-    <section className="max-w-[760px] mx-auto px-6 pt-16 pb-24">
-      <p className="text-eyebrow font-mono text-muted-2 mb-4">Legal</p>
-      <h1 className="text-section font-display text-bright mb-3">Privacy Policy</h1>
-      <p className="text-[0.85rem] font-mono text-muted-2 mb-10">Last updated: July 2026</p>
-      <div className="governed-line mb-10" aria-hidden="true" />
-      <p className="text-[0.98rem] text-muted leading-[1.75] mb-10">
-        Your privacy is important to us. This Privacy Policy explains how Underfit collects, uses,
-        and protects your personal information when you use our website and services.
-      </p>
-      {sections.map((s, i) => (
-        <div key={s.title} className="mb-9">
-          <p className="text-eyebrow font-mono text-muted-2 mb-2">{String(i + 1).padStart(2, '0')}</p>
-          <h2 className="text-[1.15rem] font-display font-bold text-ink mb-3">{s.title}</h2>
-          <p className="text-[0.95rem] text-muted leading-[1.75]">{s.body}</p>
+    <section className="py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-3xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-white">Privacy Policy</h1>
+        <div className="mt-8 flex flex-col gap-6 text-sm leading-relaxed text-neutral-400">
+          <p>
+            underfit.io is a marketing site. We do not run analytics or trackers on it, and we collect no
+            personal data beyond what you send us directly by email.
+          </p>
+          <p>
+            Pylos, our source-available control plane, is self-hosted: it runs inside your own
+            infrastructure, and your prompts, keys, and audit logs never route through underfit.
+          </p>
+          <p>
+            Questions about this policy: <a href="mailto:hello@underfit.io" className="text-white hover:underline">hello@underfit.io</a>.
+          </p>
         </div>
-      ))}
+        </div>
+      </div>
     </section>
   )
 }

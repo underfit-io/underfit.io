@@ -1,232 +1,86 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  /* Mono carries the identity (headings, labels, diagrams, console UI); running
+   * prose is set in Geist Sans, which is what long paragraphs need to be read. */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
 
 @layer base {
-  :root {
-    /* Dark theme (default) */
-    --c-canvas: #0a0a0f;
-    --c-surface: #13131a;
-    --c-surface-2: #1a1a24;
-    --c-surface-3: #22222e;
-    --c-ink: #f0f0f8;
-    --c-bright: #ffffff;
-    --c-muted: #9090b0;
-    --c-muted-2: #505068;
-    --line-rgb: 255 255 255;
-    --c-band: rgba(255, 255, 255, 0.015);
-    --c-nav: rgba(10, 10, 15, 0.88);
-    --c-nav-solid: rgba(10, 10, 15, 0.97);
-    --border: rgba(255, 255, 255, 0.07);
-    --border-strong: rgba(255, 255, 255, 0.12);
-    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
-    --grid-line: rgba(255, 255, 255, 0.02);
-    --glow-a: rgba(99, 91, 255, 0.13);
-    --glow-b: rgba(162, 89, 255, 0.05);
-    --accent: #2563eb;
-  }
-
-  html[data-theme='light'] {
-    --c-canvas: #fafafc;
-    --c-surface: #ffffff;
-    --c-surface-2: #f1f1f6;
-    --c-surface-3: #e7e7ef;
-    --c-ink: #22222e;
-    --c-bright: #0f0f16;
-    --c-muted: #565668;
-    --c-muted-2: #90909e;
-    --line-rgb: 18 18 40;
-    --c-band: rgba(15, 15, 40, 0.022);
-    --c-nav: rgba(250, 250, 252, 0.88);
-    --c-nav-solid: rgba(250, 250, 252, 0.97);
-    --border: rgba(15, 15, 40, 0.1);
-    --border-strong: rgba(15, 15, 40, 0.16);
-    --shadow-card: 0 8px 28px rgba(20, 20, 50, 0.1);
-    --grid-line: rgba(15, 15, 40, 0.028);
-    --glow-a: rgba(99, 91, 255, 0.07);
-    --glow-b: rgba(162, 89, 255, 0.04);
-  }
-
   html {
     scroll-behavior: smooth;
   }
-
   body {
-    background: var(--c-canvas);
-    transition: background-color 0.25s ease;
-  }
-
-  ::selection {
-    background: rgba(99, 91, 255, 0.35);
-    color: var(--c-bright);
-  }
-
-  /* Fine engineering grid, barely there */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
+    background: #0A0A0A;
+    color: #fff;
+    /* Persistent faint grid across whole page */
     background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    pointer-events: none;
-    z-index: 0;
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
-
-  /* Ambient radial glows, from the Pylos login page */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, var(--glow-a), transparent 60%),
-      radial-gradient(ellipse 40% 30% at 92% 85%, var(--glow-b), transparent 40%);
-    pointer-events: none;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-mono);
   }
-
+  ::selection {
+    background: rgba(255, 255, 255, 0.25);
+    color: #000;
+  }
   :focus-visible {
-    outline: 2px solid rgba(99, 91, 255, 0.7);
+    outline: 2px solid #fff;
     outline-offset: 2px;
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--c-surface-3);
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--c-muted-2);
   }
 }
 
 @layer utilities {
-  .border-hairline {
-    border-color: var(--border);
+  /* Ultra-faint grain on dark surfaces: feTurbulence, barely there */
+  .bg-grain {
+    position: relative;
   }
-  .border-hairline-strong {
-    border-color: var(--border-strong);
+  .bg-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .bg-card {
-    background: var(--c-surface);
-    border: 1px solid var(--border);
+
+  /* Architectural hairline grid, 48px, with faint + crosshairs every 4th cell */
+  .bg-schematic-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 40%, transparent 85%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, #000 40%, transparent 85%);
   }
-  .bg-band {
-    background: var(--c-band);
-  }
-  .text-display {
-    font-size: clamp(2.6rem, 5.6vw, 5rem);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-weight: 700;
-  }
-  .text-section {
-    font-size: clamp(1.8rem, 3vw, 2.75rem);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-    font-weight: 700;
-  }
-  .text-kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .text-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-  .tabular {
-    font-variant-numeric: tabular-nums;
-  }
+
 }
 
-/* Theme-conditional visibility (e.g. product screenshots per theme) */
-html[data-theme='light'] .theme-dark-only {
-  display: none !important;
-}
-html:not([data-theme='light']) .theme-light-only {
-  display: none !important;
-}
-
-/* Light mode: no engineering grid or ambient glows.
-   They read as stray lines and washes on a white canvas. */
-html[data-theme='light'] body::before,
-html[data-theme='light'] body::after {
-  display: none;
-}
-
-/* Scroll reveal. Only hides content when JS is running (html.js is set by
-   the inline boot script), so crawlers and no-JS visitors see everything. */
+/* Scroll reveal: hides only while JS runs, so no-JS/crawlers see everything */
 html.js .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 html.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* The governed line, our section divider motif */
-.governed-line {
-  position: relative;
-  height: 1px;
-  background: var(--border);
-  overflow: visible;
-}
-.governed-line::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -1px;
-  height: 3px;
-  width: 64px;
-  background: var(--accent);
-}
-
-/* Link underline slide */
-.accent-link {
-  position: relative;
-}
-.accent-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1.5px;
-  width: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.accent-link:hover::after {
-  transform: scaleX(1);
-}
-
-/* Reduced motion: everything settles instantly */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  html {
+    scroll-behavior: auto;
+  }
+  html.js .reveal, html.js .reveal.visible {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
